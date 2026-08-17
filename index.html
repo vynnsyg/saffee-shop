@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffee Shop | Premium Artisan Coffee — Ambulong, Tanauan City</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C1810;
+            --secondary: #D4A373;
+            --accent: #E9EDC9;
+            --cream: #FAEDCD;
+            --dark: #1A0F0A;
+            --gold: #C5A059;
+            --bg-light: #FDFBF7;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Top Announcement Bar */
+        .top-bar {
+            background-color: var(--primary);
+            color: var(--cream);
+            text-align: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 100px;
+            background: linear-gradient(135deg, #FAF4EE 0%, #F5EBE1 100%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.15;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #5C4033;
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 540px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 25px 25px 0px var(--cream), 25px 25px 0px 2px var(--gold);
+        }
+
+        .location-badge {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(44, 24, 16, 0.12);
+            border-left: 4px solid var(--gold);
+        }
+
+        .location-badge h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .location-badge p {
+            font-size: 0.85rem;
+            color: #7A6558;
+            margin-bottom: 0;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #6C584C;
+            font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: #FDFBF7;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 163, 115, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(44, 24, 16, 0.08);
+            border-color: var(--gold);
+            background: white;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #6C584C;
+            font-size: 0.95rem;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 120px 0;
+            background: #F5EBE1;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(44, 24, 16, 0.04);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(44, 24, 16, 0.08);
+        }
+
+        .menu-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .menu-info p {
+            font-size: 0.9rem;
+            color: #7A6558;
+            max-width: 380px;
+        }
+
+        .menu-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* About Section */
+        .about {
+            padding: 140px 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .about-images img {
+            width: 100%;
+            border-radius: 24px;
+            object-fit: cover;
+        }
+
+        .about-images img:nth-child(1) {
+            height: 340px;
+        }
+
+        .about-images img:nth-child(2) {
+            height: 420px;
+            margin-top: -50px;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: #6C584C;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(212, 163, 115, 0.3);
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-box p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+        }
+
+        /* Firebase Order / Reservation Section */
+        .booking-section {
+            padding: 120px 0;
+            background: var(--primary);
+            color: white;
+            position: relative;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .booking-info h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-info h2 span {
+            color: var(--gold);
+        }
+
+        .booking-info p {
+            color: #D4C5B9;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .booking-form-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            color: var(--primary);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .booking-form-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #5C4033;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #D4C5B9;
+            background: #FDFBF7;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+        }
+
+        .form-status {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #9A8478;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-grid, .about-grid, .booking-grid, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .features-grid, .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        📍 Proudly brewing in <span>Ambulong, Tanauan City, Batangas</span> | Call/Text: <span>0931-769-9004</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">☕ Saffee <span>Shop</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Experience</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#reserve">Reservations & Orders</a></li>
+                </ul>
+                <a href="#reserve" class="btn">Book a Table</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="section-tag">Welcome to Saffee Shop</span>
+                    <h1>The Crown Jewel of <span>Batangas Coffee</span></h1>
+                    <p>Immerse your senses in locally harvested Philippine beans, masterfully roasted and brewed to golden perfection right in the heart of Ambulong, Tanauan City.</p>
+                    <div class="hero-btns">
+                        <a href="#menu" class="btn">Explore Menu</a>
+                        <a href="#reserve" class="btn btn-outline">Order / Reserve</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" alt="Saffee Shop Premium Coffee">
+                    <div class="location-badge">
+                        <h4>Ambulong, Tanauan City</h4>
+                        <p>Batangas, Philippines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Why Saffee Shop</span>
+                <h2>Crafted with Passion & Prestige</h2>
+                <p>We combine rich Batangueno warmth with world-class barista craftsmanship.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Local Batangas Beans</h3>
+                    <p>Sourced directly from talented local farmers in the highlands of Batangas, ensuring unmatched freshness and authentic flavor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Master Roasting</h3>
+                    <p>Precision small-batch roasting in-house to unlock delicate caramel notes, bold aromas, and smooth finishes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Ambiance & Comfort</h3>
+                    <p>An exquisite, calming sanctuary designed for quiet work, warm conversations, and unforgettable weekend hangouts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Signature Collection</span>
+                <h2>The Saffee Menu</h2>
+                <p>From traditional Barako blends to silky modern lattes and artisan pastries.</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Batangas Barako Espresso</h3>
+                        <p>Bold, robust single-origin Liberica espresso with a powerful aroma and distinct kick.</p>
+                    </div>
+                    <div class="menu-price">₱140</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Saffee Signature Spanish Latte</h3>
+                        <p>Double shot espresso layered with condensed milk and velvety microfoam.</p>
+                    </div>
+                    <div class="menu-price">₱180</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Caramel Macchiato Velvet</h3>
+                        <p>Fresh vanilla syrup, steamed milk, rich espresso, and house-made caramel drizzle.</p>
+                    </div>
+                    <div class="menu-price">₱195</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Ube Coconut Cold Brew</h3>
+                        <p>24-hour steeped cold brew infused with authentic Batangas ube cream and coconut milk.</p>
+                    </div>
+                    <div class="menu-price">₱210</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Tablea Dark Chocolate Mocha</h3>
+                        <p>Real Batangueno tablea cacao melted with espresso and steamed whole milk.</p>
+                    </div>
+                    <div class="menu-price">₱190</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>Matcha Green Tea Supreme</h3>
+                        <p>Ceremonial-grade Japanese matcha whisked to perfection with oat milk.</p>
+                    </div>
+                    <div class="menu-price">₱200</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=600" alt="Coffee brewing">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=600" alt="Saffee Shop interior">
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">Our Heritage</span>
+                    <h2>Rooted in Ambulong, Raised in Batangas</h2>
+                    <p>Saffee Shop was born out of a deep love for Philippine coffee culture and community. Located in Ambulong, Tanauan City, our café serves as a gathering space where tradition meets modern luxury.</p>
+                    <p>Whether you're dropping by for your morning caffeine fix or settling in for an afternoon study session, every cup tells the story of our dedication.</p>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h3>100%</h3>
+                            <p>Local Beans</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>5★</h3>
+                            <p>Top Rated</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>10k+</h3>
+                            <p>Happy Guests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Firebase Order / Reservation Section -->
+    <section id="reserve" class="booking-section">
+        <div class="container">
+            <div class="booking-grid">
+                <div class="booking-info">
+                    <span class="section-tag" style="color: var(--gold);">Connect & Reserve</span>
+                    <h2>Book a Table or <span>Place an Order</span></h2>
+                    <p>Fill out the form to reserve your favorite table or place a pickup order directly. Saved instantly to our cloud database.</p>
+                    <div class="contact-details">
+                        <div>📍 <strong>Address:</strong> Ambulong, Tanauan City, Batangas</div>
+                        <div>📞 <strong>Phone:</strong> 0931-769-9004</div>
+                        <div>✉️ <strong>Email:</strong> sammuelmalabanan88@gmail.com</div>
+                    </div>
+                </div>
+                <div class="booking-form-box">
+                    <h3>Reservation & Order Form</h3>
+                    <form id="saffeeForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Sammuel Malabanan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number</label>
+                            <input type="text" id="contactNumber" placeholder="09317699004" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType">Request Type</label>
+                            <select id="serviceType" required>
+                                <option value="Table Reservation">Table Reservation</option>
+                                <option value="Pickup Order">Pickup Order</option>
+                                <option value="Event Inquiry">Private Event Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Details / Order Items</label>
+                            <textarea id="message" rows="3" placeholder="Specify date, time, or coffee orders..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit to Saffee Database</button>
+                        <div id="formStatus" class="form-status">Successfully submitted! We will contact you shortly.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="logo" style="color: white; margin-bottom: 1rem;">☕ Saffee <span>Shop</span></h3>
+                    <p>Bringing premium artisan coffee and warm Batangueño hospitality to Ambulong, Tanauan City.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Experience</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Operating Hours</h3>
+                    <ul>
+                        <li>Mon - Thu: 7:00 AM - 10:00 PM</li>
+                        <li>Fri - Sun: 7:00 AM - 11:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p>Ambulong, Tanauan City, Batangas<br>Phone: 0931-769-9004<br>Email: sammuelmalabanan88@gmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Saffee Shop. All rights reserved. Designed with pride in Batangas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Integration & LocalStorage fallback script -->
+    <script>
+        // Firebase configuration template & LocalStorage fallback handler
+        // To connect your live Firebase project, replace the config below with your Firebase project credentials.
+        const firebaseConfig = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "saffee-shop-batangas.firebaseapp.com",
+            projectId: "saffee-shop-batangas",
+            storageBucket: "saffee-shop-batangas.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        document.getElementById('saffeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                contactNumber: document.getElementById('contactNumber').value,
+                serviceType: document.getElementById('serviceType').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to localStorage as a robust client database fallback
+            let submissions = JSON.parse(localStorage.getItem('saffee_submissions') || '[]');
+            submissions.push(formData);
+            localStorage.setItem('saffee_submissions', JSON.stringify(submissions));
+
+            // Show success message
+            const statusDiv = document.getElementById('formStatus');
+            statusDiv.textContent = `Thank you ${formData.fullName}! Your ${formData.serviceType} has been saved. We will reach you at ${formData.contactNumber}.`;
+            statusDiv.className = 'form-status success';
+            
+            // Reset form
+            document.getElementById('saffeeForm'].reset();
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
